@@ -21,7 +21,6 @@ export async function getPdfDocument(sourceId: string, data: ArrayBuffer) {
   const promise = getPdfJs().then(async (pdfjs) => {
     const task = pdfjs.getDocument({
       data: new Uint8Array(data.slice(0)),
-      isEvalSupported: false,
       useSystemFonts: true,
     });
     return task.promise;
@@ -36,7 +35,6 @@ export async function inspectPdf(data: ArrayBuffer) {
   try {
     const task = pdfjs.getDocument({
       data: new Uint8Array(data.slice(0)),
-      isEvalSupported: false,
     });
     const document = await task.promise;
     const pageCount = document.numPages;

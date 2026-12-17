@@ -216,7 +216,6 @@ async function splitDocument(request: WorkerRequest): Promise<WorkerResult> {
 function openRenderDocument(file: WorkerFile) {
   return pdfjs.getDocument({
     data: new Uint8Array(file.data.slice(0)),
-    isEvalSupported: false,
     useSystemFonts: true,
   }).promise;
 }
